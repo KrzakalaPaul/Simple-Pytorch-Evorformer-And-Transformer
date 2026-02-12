@@ -6,14 +6,12 @@
 
 This repository provides a unified PyTorch implementation of the following architectures:
 
-1. Transformer Encoder  
-2. Transformer Decoder  
-3. Evoformer Encoder  
-4. Evoformer Decoder  
+1. Transformer Encoder [1]
+2. Transformer Decoder [2]
+3. Evoformer Encoder [3]
+4. Evoformer Decoder [4]
 
-The implementation is modular and built from reusable attention and interaction blocks.
-
----
+The implementation is modular and built from reusable attention and interaction blocks. 
 
 ## Core Building Blocks
 
@@ -26,34 +24,42 @@ The models rely on the following components:
 - **bSAB** — Biased Self-Attention Block  
 - **tSAB** — Triangular Self-Attention Block  
 
-Block definitions are implemented in:
-
-attentions/blocks.py
-
-Main architecture classes are implemented in:
-
+Block definitions are implemented [attentions/blocks.py](attentions/blocks.py). See [3] for detailed definitions.
 
 ## Architecture Diagrams
 
+The blocs are combined in [attentions/modules.py](attentions/modules.py) and implement the following modules:
+
 ### Transformer Encoder
-![Transformer Encoder](figures/TransformerEncoder.png)
+Denoting F the set of features/tokens to encode...
+<p align="center">
+  <img src="figures/TransformerEncoder.png" height="100" alt="Transformer Encoder">
+</p>
 
 ### Transformer Decoder
-![Transformer Decoder](figures/TransformerDecoder.png)
+Denoting F the set of features/tokens to decode from a latent set of features/tokens Z...
+<p align="center">
+  <img src="figures/TransformerDecoder.png" height="150" alt="Transformer Decoder">
+</p>
 
 ### Evoformer Encoder
-![Evoformer Encoder](figures/EvoformerEncoder.png)
+Denoting F the nodes features, C edge features to encode...
+<p align="center">
+  <img src="figures/EvoformerEncoder.png" height="150" alt="Evoformer Encoder">
+</p>
 
 ### Evoformer Decoder
-![Evoformer Decoder](figures/EvoformerDecoder.png)
-
----
+Denoting F the nodes features, C edge features to decode from a latent set of features/tokens Z..
+<p align="center">
+  <img src="figures/EvoformerDecoder.png" height="150" alt="Evoformer Decoder">
+</p>
 
 ## References
 
-### (1) Transformer
-
 ```bibtex
+
+[1] Transformer Encoder & Decoder
+
 @article{vaswani2017attention,
   title={Attention is all you need},
   author={Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N and Kaiser, Łukasz and Polosukhin, Illia},
@@ -62,7 +68,7 @@ Main architecture classes are implemented in:
   year={2017}
 }
 
-### (2) Evoformer
+[2] Evoformer Encoder
 
 @article{jumper2021highly,
   title={Highly accurate protein structure prediction with AlphaFold},
@@ -75,7 +81,7 @@ Main architecture classes are implemented in:
   publisher={Nature Publishing Group}
 }
 
-### (3) GRALE
+[3] Evoformer Decoder
 
 @article{krzakala2025quest,
   title={The quest for the GRAph Level autoEncoder (GRALE)},
